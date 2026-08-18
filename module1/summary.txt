@@ -1,0 +1,52 @@
+
+===== RESEARCH PAPER SUMMARY =====
+
+TITLE:
+EfficientNet-SE: A Lightweight Attention-Enhanced CNN for Real-Time Crop Leaf Disease Detection in Precision Agriculture
+
+AUTHORS:
+Xinbo Wang
+
+PUBLICATION YEAR:
+2025
+
+KEYWORDS:
+Computer Vision
+Crop Disease Detection
+Lightweight CNN
+Agriculture AI
+EfficientNet
+
+ABSTRACT SUMMARY:
+Crop leaf diseases, such as powdery mildew and rust, 
+pose significant threats to agricultural productivity, leading to 
+substantial yield losses worldwide. Traditional detection meth- ods 
+rely on manual inspection, which is time-consuming and prone to 
+errors. This paper proposes a lightweight convolutional neural 
+network (CNN) based on EfficientNet-B0 enhanced with Squeeze-
+and-Excitation (SE) blocks for efficient detection of leaf diseases in 
+crops. The model is trained on a compact dataset from Kaggle, 
+comprising 1530 RGB images categorized into Healthy, Powdery, 
+and Rust classes. By incorporating agricul- tural domain 
+knowledge, such as symptom morphology and environmental 
+variations, the approach achieves high accuracy with minimal 
+computational resources, making it suitable for deployment on 
+mobile devices in field conditions. Experimental results 
+demonstrate a test accuracy of 91.3%, with perfect detection for 
+Rust class and robust performance across metrics like AUC 
+(average 0.98) and F1-score (average 0.89). Ablation studies 
+confirm the efficacy of SE modules, while comparisons with state-
+of-the-art models highlight superior efficiency. This work 
+advances sustainable agriculture by enabling early disease 
+intervention, reducing pesticide usage, and supporting precision 
+farming practices. The model’s lightweight design ensures real- 
+time applicability in resource-constrained environments.
+
+IDENTIFIED RESEARCH GAPS:
+1. The existing study uses a relatively small dataset of only 1530 images, which may limit the generalization of the model to diverse real-world agricultural conditions.
+
+2. The current approach primarily relies on RGB images. The use of multispectral or other richer imaging techniques could provide additional disease-related information.
+
+3. The model may face difficulty distinguishing healthy leaves from leaves showing early-stage disease symptoms because of their visual similarity.
+
+4. Further validation is required on diverse real-world field images containing variations in lighting, background, crop conditions, and image quality.
