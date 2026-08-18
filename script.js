@@ -6,32 +6,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const navItems = document.querySelectorAll(".nav-item");
     const sections = document.querySelectorAll(".page-section");
+    const pageTitles = {
+    dashboard: "Research Dashboard",
+    papers: "Smart Paper Reader",
+    comparison: "Paper Comparison",
+    gaps: "Research Gap Detection",
+    novelty: "Novelty Analyzer",
+    future: "Future Work Generator",
+    report: "Research Report"
+};
 
     function showSection(sectionId) {
 
-        sections.forEach(section => {
-            section.classList.remove("active-section");
-        });
+    sections.forEach(section => {
+        section.classList.remove("active-section");
+    });
 
-        const target = document.getElementById(sectionId);
+    const target = document.getElementById(sectionId);
 
-        if (target) {
-            target.classList.add("active-section");
-        }
-
-        navItems.forEach(item => {
-            item.classList.remove("active");
-
-            if (item.dataset.section === sectionId) {
-                item.classList.add("active");
-            }
-        });
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+    if (target) {
+        target.classList.add("active-section");
     }
+
+    navItems.forEach(item => {
+        item.classList.remove("active");
+
+        if (item.dataset.section === sectionId) {
+            item.classList.add("active");
+        }
+    });
+
+    // Update top breadcrumb title
+    const pageTitle = document.getElementById("pageTitle");
+
+    if (pageTitle && pageTitles[sectionId]) {
+        pageTitle.textContent = pageTitles[sectionId];
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
 
 
     navItems.forEach(item => {
@@ -45,6 +61,36 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     });
+
+    /* =========================
+   SEARCH
+========================= */
+
+const searchBtn = document.getElementById("searchBtn");
+
+if (searchBtn) {
+
+    searchBtn.addEventListener("click", () => {
+
+        const searchTerm = prompt("What would you like to search?");
+
+        if (!searchTerm || !searchTerm.trim()) {
+            return;
+        }
+
+        const term = searchTerm.trim().toLowerCase();
+
+        const text = document.body.innerText.toLowerCase();
+
+        if (text.includes(term)) {
+            alert(`"${searchTerm}" was found on this page.`);
+        } else {
+            alert(`"${searchTerm}" was not found.`);
+        }
+
+    });
+
+}
 
 
     /* =========================

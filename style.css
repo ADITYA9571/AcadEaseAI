@@ -241,6 +241,10 @@ button {
     width: 37px;
     height: 37px;
     border-radius: 9px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .new-analysis,
