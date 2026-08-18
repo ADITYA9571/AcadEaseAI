@@ -132,7 +132,6 @@ def main():
     with open("module1/sections.txt", "w", encoding="utf-8") as file:
 
         for section_name, content in sections.items():
-
             file.write(f"\n===== {section_name} =====\n")
             file.write(content)
             file.write("\n\n")
@@ -182,11 +181,107 @@ def main():
     print("✓ Summary generated")
 
     # -----------------------------------
-    # FINAL OUTPUT
+    # CALCULATE EXECUTION TIME
     # -----------------------------------
 
     total_end = time.perf_counter()
     total_time = total_end - total_start
+
+    # -----------------------------------
+    # SAVE COMPLETE MODULE 1 OUTPUT
+    # -----------------------------------
+
+    output_report = f"""
+========================================
+       RESEARCHGAP AI - MODULE 1
+          FINAL OUTPUT REPORT
+========================================
+
+PDF FILE:
+{pdf_path}
+
+========================================
+TITLE
+========================================
+
+{title}
+
+========================================
+AUTHORS
+========================================
+
+{chr(10).join(authors)}
+
+========================================
+PUBLICATION YEAR
+========================================
+
+{year}
+
+========================================
+KEYWORDS
+========================================
+
+{chr(10).join(keywords)}
+
+========================================
+ABSTRACT
+========================================
+
+{abstract}
+
+========================================
+RESEARCH LIMITATIONS
+========================================
+
+{chr(10).join(
+    f"{i}. {limitation}"
+    for i, limitation in enumerate(limitations, start=1)
+)}
+
+========================================
+RESEARCH GAPS
+========================================
+
+{chr(10).join(
+    f"{i}. {gap}"
+    for i, gap in enumerate(research_gaps, start=1)
+)}
+
+========================================
+PAPER SECTIONS
+========================================
+"""
+
+    for section_name, content in sections.items():
+        output_report += f"\n--- {section_name} ---\n"
+        output_report += content
+        output_report += "\n"
+
+    output_report += f"""
+========================================
+EXECUTION INFORMATION
+========================================
+
+PDF parsing time:
+{parsing_time:.4f} seconds
+
+Total execution time:
+{total_time:.4f} seconds
+
+========================================
+        MODULE 1 COMPLETED
+========================================
+"""
+
+    save_text(
+        "module1/module1_output.txt",
+        output_report
+    )
+
+    # -----------------------------------
+    # FINAL TERMINAL OUTPUT
+    # -----------------------------------
 
     print("\n========================================")
     print("       MODULE 1 COMPLETED")
@@ -204,8 +299,12 @@ def main():
     print("✓ limitations.txt")
     print("✓ research_gaps.txt")
     print("✓ summary.txt")
+    print("✓ module1_output.txt")
 
     print(f"\nTotal execution time: {total_time:.4f} seconds")
+
+    print("\n✓ Complete output saved to:")
+    print("  module1/module1_output.txt")
 
     print("\n========================================")
     print("        RESEARCHGAP AI READY")

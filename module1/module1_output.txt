@@ -1,0 +1,565 @@
+
+========================================
+       RESEARCHGAP AI - MODULE 1
+          FINAL OUTPUT REPORT
+========================================
+
+PDF FILE:
+C:\Users\KIIT0001\Desktop\ResearchGap_AI-main\module1\ieee_paper.pdf
+
+========================================
+TITLE
+========================================
+
+EfficientNet-SE: A Lightweight Attention-Enhanced CNN for Real-Time Crop Leaf Disease Detection in Precision Agriculture
+
+========================================
+AUTHORS
+========================================
+
+Xinbo Wang
+
+========================================
+PUBLICATION YEAR
+========================================
+
+2025
+
+========================================
+KEYWORDS
+========================================
+
+Computer Vision
+Crop Disease Detection
+Lightweight CNN
+Agriculture AI
+EfficientNet
+
+========================================
+ABSTRACT
+========================================
+
+Crop leaf diseases, such as powdery mildew and rust, 
+pose significant threats to agricultural productivity, leading to 
+substantial yield losses worldwide. Traditional detection meth- ods 
+rely on manual inspection, which is time-consuming and prone to 
+errors. This paper proposes a lightweight convolutional neural 
+network (CNN) based on EfficientNet-B0 enhanced with Squeeze-
+and-Excitation (SE) blocks for efficient detection of leaf diseases in 
+crops. The model is trained on a compact dataset from Kaggle, 
+comprising 1530 RGB images categorized into Healthy, Powdery, 
+and Rust classes. By incorporating agricul- tural domain 
+knowledge, such as symptom morphology and environmental 
+variations, the approach achieves high accuracy with minimal 
+computational resources, making it suitable for deployment on 
+mobile devices in field conditions. Experimental results 
+demonstrate a test accuracy of 91.3%, with perfect detection for 
+Rust class and robust performance across metrics like AUC 
+(average 0.98) and F1-score (average 0.89). Ablation studies 
+confirm the efficacy of SE modules, while comparisons with state-
+of-the-art models highlight superior efficiency. This work 
+advances sustainable agriculture by enabling early disease 
+intervention, reducing pesticide usage, and supporting precision 
+farming practices. The model’s lightweight design ensures real- 
+time applicability in resource-constrained environments.
+
+========================================
+RESEARCH LIMITATIONS
+========================================
+
+1. The model is trained on a compact dataset from Kaggle, 
+comprising 1530 RGB images categorized into Healthy, Powdery, 
+and Rust classes.
+2. - The Healthy class has a slightly 
+lower ROC AUC (0.9556) and  PR  AUC  (0.9056),  which may 
+be attributed to minor visual similarities between healthy leaves 
+and early-stage diseased leaves.
+3. Looking ahead, future work could expand the dataset to 
+encompass a wider variety of crops and diseases, integrating 
+multi-spectral imaging for enhanced feature richness beyond 
+RGB.
+
+========================================
+RESEARCH GAPS
+========================================
+
+1. The existing study uses a relatively small dataset of only 1530 images, which may limit the generalization of the model to diverse real-world agricultural conditions.
+2. The current approach primarily relies on RGB images. The use of multispectral or other richer imaging techniques could provide additional disease-related information.
+3. The model may face difficulty distinguishing healthy leaves from leaves showing early-stage disease symptoms because of their visual similarity.
+4. Further validation is required on diverse real-world field images containing variations in lighting, background, crop conditions, and image quality.
+
+========================================
+PAPER SECTIONS
+========================================
+
+--- INTRODUCTION ---
+A. Background and Challenges 
+Agriculture remains a cornerstone of global food security, 
+yet it faces persistent challenges  from  plant  diseases  that  can 
+devastate crops and lead to economic losses estimated at 20-40% 
+annually by the Food and Agriculture Organization (FAO). Leaf 
+diseases, in particular, such as rust and powdery mildew, affect 
+vital crops like wheat, maize, and grapes, manifesting through 
+visible symptoms like discoloration, le- sions, and powdery 
+coatings. Early detection is crucial for timely intervention, 
+minimizing yield losses and reducing reliance on broad-
+spectrum pesticides that harm ecosystems. Traditional 
+diagnostic methods involve expert agronomists conducting 
+field surveys, which are labor-intensive, subjective, and 
+unscalable for large farms. With the advent of digital tech- 
+nologies, computer vision (CV) has emerged as a promising 
+tool for automated disease detection. Deep learning models, 
+especially convolutional neural networks (CNNs), have shown 
+remarkable success in image classification tasks by learning 
+hierarchical features from raw pixel data. However, 
+deploying such models in agriculture presents unique hurdles: 
+datasets are often small and imbalanced due to seasonal 
+variations and collection difficulties; computational resources 
+are limited in rural settings; and environmental factors like 
+varying lighting and occlusions complicate accuracy. 
+B. Proposed Solution and Contributions 
+This paper addresses these challenges by introducing a 
+lightweight CNN framework tailored for crop leaf disease 
+detection. Drawing inspiration  from  top-tier  advancements  in 
+CV,  we base our model on EfficientNet [1], known for     its 
+parameter-efficient scaling, and integrate Squeeze-and- 
+Excitation (SE) networks [2] to enhance feature recalibration. 
+This combination allows the model to focus on agriculturally 
+relevant features, such as texture patterns in rust pustules or 
+subtle color shifts in powdery mildew, while maintaining low 
+inference latency suitable for edge devices like smartphones. 
+Our approach leverages a compact Kaggle dataset of 1530 
+images, split into training (70Experimental evaluations reveal 
+superior results: 91.3Furthermore, this work contributes  to  the 
+intersection of AI and agriculture, where prior  studies have 
+explored deep learning for disease classification [3], [4], but 
+often overlook lightweight designs for deployment. We bridge 
+this gap by emphasizing scalability and interpretability, paving 
+the way for broader adoption in developing regions. The 
+remainder of the paper is organized as follows: Section II 
+reviews related literature; Section III details the methodology; 
+Section IV presents experiments and analysis; and Section V 
+concludes with future directions.
+
+--- RELATED WORK ---
+A. Traditional and Early Deep Learning Methods 
+The integration of deep learning in plant disease detection 
+has evolved significantly, transitioning from traditional image 
+processing to advanced neural architectures. Early efforts relied 
+on handcrafted features like color, texture, and shape  for 
+classification, but these were limited in handling complex 
+variations in field images [5]. The advent of convolutional 
+neural networks (CNNs) marked a paradigm shift, enabling 
+automatic feature extraction and higher accuracy. Pioneering 
+works such as Sladojevic et al. [4] utilized deep neural 
+networks for leaf image-based disease recognition, achieving 
+promising results on controlled datasets. Ferentinos [3] ex- 
+panded this by applying CNNs like AlexNet and VGG to the 
+2025 6th International Conference on Internet of Things, Artificial Intelligence and Mechanical Automation (IoTAIMA)
+979-8-3315-9910-2/25/$31.00 ©2025 IEEE
+63
+2025 6th International Conference on Internet of Things, Artificial Intelligence and Mechanical Automation (IoTAIMA) | 979-8-3315-9910-2/25/$31.00 ©2025 IEEE | DOI: 10.1109/IoTAIMA66468.2025.11212650
+Authorized licensed use limited to: KIIT University. Downloaded on August 17,2026 at 18:00:42 UTC from IEEE Xplore.  Restrictions apply. 
+ 
+PlantVillage dataset, classifying 58 diseases with over 99% 
+accuracy, highlighting the potential for large-scale applica- 
+tions. However, these models were computationally intensive, 
+prompting research into lightweight alternatives. 
+B. Lightweight Models and Attention Mechanisms 
+Lightweight CNNs have become focal for resource- 
+constrained agricultural settings. Saleem et al. [6] reviewed 
+deep learning for plant diseases, emphasizing transfer learn- ing 
+with models like InceptionV3 on small datasets. Recent 
+advancements incorporate attention mechanisms; Shoaib et al. 
+[7] surveyed models with attention for leaf analysis, reporting 
+accuracies up to 98%. Quan et al. [8] introduced MS-Net, a 
+multi-scale lightweight model achieving 95EfficientNet [1] has 
+been influential for its efficient scaling, often combined with 
+SE-Net [2] for channel recalibration in hybrid models  [9]. 
+Fuentes et al. [10] employed YOLO for real-time tomato 
+disease recognition, attaining mAP over 90%. Andrew et al. 
+[11] fused images with agricultural metadata for crop disease 
+detection. 
+C. Recent Advances and Gaps 
+Dataset challenges are addressed in Barbedo [5], showing 
+larger sets enhance transfer learning. Upadhyay et al. [12] 
+reviewed CV in precision agriculture, noting trends like Vision 
+Transformers but their high costs. Zhang et al. [13] used Tran- 
+volution with GANs for noisy images. Crop-specific studies in- 
+clude Pasalkar et al. on potato diseases with ML accuracies of 
+85-95%, and Pandey et al. on PlantVillage benchmarks. Recent 
+works like Rajkumar et al. proposed RTR Lite MobileNetV2 
+for plant diseases, emphasizing efficiency. Siddiqui et al. [14] 
+integrated XAI into CNNs for explainable detection. Khan et al. 
+[15] developed DL for tea leaf diseases. Wang       et al. [16] 
+reviewed deep leaf recognition from 2014-2024. Further, 
+Agarwal et al. [17] surveyed CNN trends for leaf detection. Liu 
+et al. [18] explored vision transformers in agriculture. Sharma 
+et al. [19] presented Slender-CNN for corn, rice, wheat diseases. 
+Hasan et al. [20] examined CNNs  in smart agriculture. Chen et 
+al.  [21]  introduced  VMamba for identification. Nair et al. [22] 
+consolidated ML for crop  diseases. These studies underscore 
+the need for lightweight, deployable models integrating domain 
+knowledge, which our work advances by combining 
+EfficientNet, SE, and agricultural specifics for small datasets.
+
+--- METHODOLOGY ---
+A. Data Preparation 
+Our approach leverages a compact Kaggle dataset of 1530 
+images, split into training (70%), validation (15%), and test- ing 
+(15%) sets, ensuring feasibility for rapid  prototyping. Data 
+augmentation techniques simulate real-world agricultural 
+scenarios, including rotations and brightness adjustments to 
+mimic field conditions. 
+B. Model Architecture 
+The proposed model is a lightweight CNN based on 
+EfficientNet-B0, augmented with SE blocks for channel at- 
+tention. Input images are resized to 224x224. The architecture 
+extracts features via EfficientNet’s MBConv blocks, followed 
+by SE recalibration on 1280 channels. Classification uses a 
+dropout-linear layer for 3 classes. The network structure begins 
+with a stem convolution, followed by stacked MBConv blocks 
+incorporating depthwise convolutions, expansion and projec- 
+tion layers. The improved SE blocks, integrated within each 
+MBConv, apply global average pooling and fully connected 
+layers to recalibrate channels, enhancing focus on disease 
+features. This is followed by global pooling and classification 
+head. 
+C. Training Procedure 
+Training employs Adam optimizer (lr=0.001), Cross- 
+Entropy loss, and StepLR scheduler. Focal  loss  is  option- ally 
+added for class imbalance. The integration of domain 
+knowledge—e.g., prioritizing edge detection for lesion bound- 
+aries—further boosts performance.
+
+--- EXPERIMENTS ---
+A. Dataset and Experimental Setup 
+Experiments were conducted on a Kaggle dataset with 1530 
+images (70% train, 15% val, 15% test). Environment: PyTorch 
+on GPU. 
+B. Quantitative Results and Analysis 
+ 
+Fig. 1: t-SNE Feature Visualization 
+As shown in Fig. 1, this figure visualizes the high- 
+dimensional features extracted from the test set  projected  into 
+a 2D space using t-SNE, with points colored by class: Powdery 
+(light gray), Rust (cyan), and Healthy (dark teal). The plot 
+shows three distinct clusters: Rust points form a tight, isolated 
+group in the upper-right quadrant, indicating excellent 
+separability. Healthy points cluster in the lower-left, with minor 
+spread. Powdery points are more diffuse in the center, 
+suggesting intra-class variability. The clear separation validates 
+the model’s discriminative features, aligning with CVPR-style 
+embedding quality demonstrations. Minor overlaps indicate 
+edge cases like early-stage diseases. 
+ 
+Fig. 2: Confusion Matrix 
+64
+Authorized licensed use limited to: KIIT University. Downloaded on August 17,2026 at 18:00:42 UTC from IEEE Xplore.  Restrictions apply. 
+ 
+As shown in Fig. 2, the confusion matrix heatmap shows 
+dominant diagonals: Healthy (4/5), Powdery (7/8), Rust (10/10). 
+Errors are limited to Healthy-Powdery swaps, reflect- ing visual 
+similarities. This highlights strong class-wise accu- racy, 
+crucial for agriculture where Rust detection is perfect. 
+ 
+Fig. 3: Accuracy and Loss Curves 
+As shown in Fig. 3, accuracy curves show rapid train 
+convergence to 1.0, with val stabilizing at 0.95. Loss drops 
+quickly but val fluctuates mildly, indicating minor overfitting 
+mitigated by scheduling. 
+ 
+Fig. 4: ROC Curves 
+As shown in Fig. 4, ROC curves yield AUCs of 0.96 
+(Healthy), 0.98 (Powdery), 1.00 (Rust), demonstrating excel- 
+lent discrimination. 
+ 
+Fig. 5: Precision-Recall Curves 
+As shown in Fig. 5, PR curves show high APs: 0.91 
+(Healthy), 0.97 (Powdery), 1.00 (Rust), balancing precision- 
+recall for imbalanced classes. 
+ 
+Fig. 6: Sample Predictions 
+As shown in Fig. 6, this figure displays  four  test  sam- ples: 
+correct Healthy, Rust,  Powdery;  one  error  (Powdery  as 
+Healthy). Strengths: Visualizes successes and errors, aid- ing 
+interpretability. Limitations: Highlights subtle symptom 
+confusion. Implications: Enhances qualitative validation for 
+agricultural deployment. 
+C. Ablation and Comparison Studies 
+To verify the effectiveness of the proposed model design 
+(especially the integration of SE blocks) and comprehensively 
+evaluate its performance in crop leaf disease detection, we 
+conducted ablation experiments, class-specific performance 
+analysis, and metric-based validation. The key results are 
+presented in Tables I to IV, with detailed discussions as follows: 
+TABLE I: Ablation Study on Model Architecture and Effi- ciency 
+Model 
+Accuracy 
+Params 
+(M) 
+Inference Time 
+(s/img) 
+EfficientNet-B0 (No 
+SE) 
+0.913 
+4.01 
+0.01 
+Our Model (With SE) 
+0.913 
+4.22 
+0.015 
+ResNet18 
+0.913 
+11.18 
+0.012 
+Table I compares the performance and efficiency of three 
+candidate models to justify the selection of our proposed 
+architecture. All models achieve the same accuracy of 0.913, 
+but differ significantly in parameter count and inference speed: 
+- Our model (with SE blocks) only introduces a minimal 
+overhead compared to the baseline EfficientNet-B0 (No SE): 
+parameter count increases by 5% (from  4.01M  to  4.22M) and  
+inference  time  increases  slightly  (from  0.01  s/img  to 0.015 
+s/img). This confirms that SE blocks enhance feature  
+recalibration without sacrificing the ”lightweight” advantage, 
+which is critical for deployment on agricultural edge devices 
+(e.g., low-power smartphones). - In contrast, ResNet18 has      a 
+much higher parameter count (11.18M, 2.8x that of our model) 
+despite similar accuracy, making it less suitable for resource-
+constrained scenarios. 
+TABLE II: Class-Specific AUC Metrics for Disease Detection 
+Class 
+ROC AUC 
+PR AUC 
+Healthy 
+0.9556 
+0.9056 
+Powdery 
+0.9833 
+0.9736 
+Rust 
+1.0000 
+1.0000 
+To further validate the model’s reliability in distinguishing 
+different leaf states (healthy vs. diseased), we calculated ROC 
+AUC and PR AUC for each class, as  shown  in  Table  II.  High 
+AUC values across all classes confirm the model’s strong 
+discriminative ability: - The Rust class achieves perfect AUC 
+65
+Authorized licensed use limited to: KIIT University. Downloaded on August 17,2026 at 18:00:42 UTC from IEEE Xplore.  Restrictions apply. 
+ 
+scores (1.0 for both ROC and PR), indicating the model can 
+accurately identify this critical disease without false negatives 
+or false positives—an essential property for preventing yield 
+loss caused by Rust spread. - The Healthy class has a slightly 
+lower ROC AUC (0.9556) and  PR  AUC  (0.9056),  which may 
+be attributed to minor visual similarities between healthy leaves 
+and early-stage diseased leaves. However, the average AUC 
+across all classes is 0.98, demonstrating the model’s robustness 
+to data imbalance (e.g., fewer samples of Healthy leaves) and 
+its suitability for practical disease screening. 
+TABLE III: Comprehensive Performance Metrics (Precision, Recall, F1-
+Score) 
+Precision 
+Recall 
+F1-Score 
+Support 
+Healthy 
+0.80 
+0.80 
+0.80 
+5 
+Powdery 
+0.875 
+0.875 
+0.875 
+8 
+Rust 
+1.00 
+1.00 
+1.00 
+10 
+Accuracy 
+0.913 
+0.913 
+0.913 
+23 
+Macro Avg 
+0.892 
+0.892 
+0.892 
+23 
+Weighted Avg 
+0.913 
+0.913 
+0.913 
+23 
+ 
+Table III presents the comprehensive performance metrics 
+of the model, including class-specific precision, recall, F1-score, 
+and overall accuracy. Several key observations can be made: 
+- The model exhibits balanced performance across metrics, with 
+a macro-average F1-score of 0.892—indicating no severe bias 
+toward majority classes. - The Rust class maintains perfect 
+precision, recall, and F1-score (1.0), which ensures reliable 
+detection of this high-impact disease and supports timely 
+intervention. - The weighted-average F1-score (0.913) is 
+consistent with the overall accuracy, which is a direct result of 
+data imbalance (e.g., 10 samples for Rust vs. 5 for Healthy); the 
+weighted average accounts for sample size differences, 
+confirming the model’s stability in real-world datasets with 
+uneven class distribution. 
+TABLE IV: Detailed Per-Class Performance Breakdown 
+Precision 
+Recall 
+F1-Score 
+Support 
+Healthy 
+0.80 
+0.80 
+0.80 
+5 
+Powdery 
+0.875 
+0.875 
+0.875 
+8 
+Rust 
+1.00 
+1.00 
+1.00 
+10 
+ 
+For a more focused analysis of the model’s performance   on 
+individual disease types, Table IV provides a detailed per- class 
+breakdown (consistent with the class-specific rows in Table III 
+but highlighted for clarity). This breakdown reveals the model’s 
+relative strengths across different leaf states: - The Powdery 
+class achieves a higher F1-score (0.875) compared  to the 
+Healthy class (0.80), reflecting the model’s stronger ability to 
+recognize moderate disease symptoms (e.g., distinct powdery 
+patches on leaves) versus subtle variations in healthy leaves. - 
+These results support the practical value of  the  model for 
+targeted farming interventions: for example, farmers can 
+prioritize monitoring for Rust (given perfect detection) and use 
+the model’s reliable Powdery detection to reduce unnecessary 
+pesticide application, aligning with sustainable agriculture 
+goals.
+
+--- CONCLUSION AND FUTURE WORK ---
+In conclusion, this paper introduces a lightweight CNN 
+model for crop leaf disease detection, leveraging EfficientNet- 
+B0 with SE blocks to achieve 91.3% accuracy on a small dataset. 
+The results (Tables I–IV) demonstrate strong perfor- mance, 
+particularly in distinguishing critical diseases like Rust with 
+perfect metrics, while maintaining efficiency for real- world 
+agricultural 
+applications. 
+By 
+addressing 
+computational 
+constraints and incorporating domain-specific augmentations, 
+the model supports early intervention, potentially reducing 
+yield losses and pesticide use in sustainable farming. 
+The model’s low memory footprint (4.22M parameters, 
+Table I) enables deployment on budget smartphones, democra- 
+tizing AI for small farmers in developing regions. Integration 
+with IoT for automated monitoring could boost yields by 10- 
+20%, supporting sustainable agriculture goals. 
+Looking ahead, future work could expand the dataset to 
+encompass a wider variety of crops and diseases, integrating 
+multi-spectral imaging for enhanced feature richness beyond 
+RGB. Exploring hybrid architectures, such as combining CNNs 
+with Vision Transformers, may further improve accu- racy on 
+diverse field conditions. Additionally, developing a mobile 
+application for real-time deployment would empower 
+smallholder farmers, with user studies to validate usability in 
+low-resource settings. 
+Moreover, incorporating explainable AI techniques could 
+provide insights into model decisions, fostering trust among 
+agronomists. Federated learning approaches might enable col- 
+laborative model updates across regions without data sharing, 
+respecting privacy. Ultimately, this research paves the way for 
+AI-driven precision agriculture, contributing to global food 
+security amid evolving climate challenges. 
+REFERENCES 
+[1] M. Tan and Q. V. Le, “Efficientnet: Rethinking model scaling for 
+convolutional neural networks,” arXiv preprint arXiv:1905.11946, 2019. 
+[2] J. Hu, L. Shen, and G. Sun, “Squeeze-and-excitation networks,” in 
+Proceedings of the IEEE Conference on Computer Vision and Pattern 
+Recognition (CVPR), 2018. 
+[3] K. P. Ferentinos, “Deep learning models for plant disease detection and 
+diagnosis,” Computers and Electronics in Agriculture, vol. 145, pp. 311– 
+318, 2018. 
+[4] S. Sladojevic, M. Arsenovic, A. Anderla, D. Culibrk, and D. Stefanovic, 
+“Deep neural networks based recognition of plant diseases by leaf image 
+classification,” Computational Intelligence and Neuroscience, vol. 2016, 
+2016. 
+[5] J. G. A. Barbedo, “Impact of dataset size and variety on the effectiveness 
+of deep learning and transfer learning for plant disease classification,” 
+Computers and Electronics in Agriculture, vol. 153, pp. 46–53, 2018. 
+[6] M. H. Saleem, J. Potgieter, and K. M. Arif, “Plant disease detection and 
+classification by deep learning,” Plants, vol. 8, no. 11, p. 468, 2019. 
+[7] M. Shoaib, B. Shah, S. EI-Sappagh, A. Ali, A. Ullah, F. Alenezi, T. 
+Gechev, T. Hussain, and F. Ali, “An advanced deep learning models- based 
+plant disease detection: A review of recent research,” Frontiers in Plant 
+Science, vol. 14, p. 1158933, 2023. 
+[8] S. Quan, J. Wang, Z. Jia, M. Yang, and Q. Xu, “Ms-net: a novel lightweight 
+and precise model for plant disease identification,” Frontiers in Plant 
+Science, vol. 14, 2023. 
+[9] L. Li, S. Zhang, and B. Wang, “Plant disease detection and classification 
+by deep learning—a review,” IEEE Access, 2021. 
+[10] A. Fuentes, S. Yoon, S. C. Kim, and D. S. Park, “A robust deep-learning- 
+66
+Authorized licensed use limited to: KIIT University. Downloaded on August 17,2026 at 18:00:42 UTC from IEEE Xplore.  Restrictions apply. 
+ 
+based detector for real-time tomato plant diseases and pests recognition,” 
+Sensors, vol. 17, no. 9, p. 2022, 2017. 
+[11] J. Andrew, J. Eunice, D. E. Popescu, M. K. Chowdary, and J. Hemanth, 
+“Deep learning-based leaf disease detection in crops using images for 
+agricultural applications,” Agronomy, vol. 12, no. 10, p. 2395, 2022. 
+[12] A. Upadhyay, N. S. Chandel, K. P. Singh, S. K. Chakraborty, B. M. 
+Nandede, M. Kumar, A. Subeesh, K. Upendar, A. Salem, and A. El- 
+beltagi, “Deep learning and computer vision in plant disease detection:  a 
+comprehensive review of techniques, models, and trends in precision 
+agriculture,” Artificial Intelligence Review, vol. 58, no. 3, 2025. 
+[13] Y. Zhang, S. Wa, L. Zhang, and C. Lv, “Automatic plant disease detection 
+based on tranvolution detection network with gan modules using leaf 
+images,” Frontiers in Plant Science, vol. 13, p. 875693, 2022. 
+[14] S. A. Siddiqui et al., “Enhancing plant disease detection: Incorporating 
+advanced cnn techniques and explainable ai,” International Journal of 
+Computational Intelligence Systems, 2025. 
+[15] M. A. Khan et al., “Towards precision agriculture tea leaf disease 
+detection using deep learning,” Scientific Reports, 2025. 
+[16] Y. Wang et al., “Past, present and future of deep plant leaf disease 
+recognition,” Computers and Electronics in Agriculture, 2025. 
+[17] M. Agarwal et al., “Plant leaf disease detection and classification using 
+convolution neural networks,” Artificial Intelligence Review, 2025. 
+[18] B. Liu et al., “Research on agricultural disease recognition methods based 
+on vision transformers,” Scientific Reports, 2025. 
+[19] V. Sharma et al., “Robust crw crops leaf disease detection and classifi- 
+cation in real-time,” Plant Methods, 2025. 
+[20] R. I. Hasan et al., “A review of cnn applications in smart agriculture using 
+lightweight models,” Sensors, 2025. 
+[21] J. Chen et al., “Vmamba for plant leaf disease identification: design and 
+experiment,” Frontiers in Plant Science, 2025. 
+[22] R. Nair et al., “Image-based crop disease detection using machine 
+learning,” Plant Pathology, 2024. 
+ 
+67
+Authorized licensed use limited to: KIIT University. Downloaded on August 17,2026 at 18:00:42 UTC from IEEE Xplore.  Restrictions apply.
+
+========================================
+EXECUTION INFORMATION
+========================================
+
+PDF parsing time:
+0.0993 seconds
+
+Total execution time:
+43.6796 seconds
+
+========================================
+        MODULE 1 COMPLETED
+========================================
