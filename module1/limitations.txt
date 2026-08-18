@@ -1,0 +1,14 @@
+1. The model is trained on a compact dataset from Kaggle, 
+comprising 1530 RGB images categorized into Healthy, Powdery, 
+and Rust classes.
+
+2. - The Healthy class has a slightly 
+lower ROC AUC (0.9556) and  PR  AUC  (0.9056),  which may 
+be attributed to minor visual similarities between healthy leaves 
+and early-stage diseased leaves.
+
+3. Looking ahead, future work could expand the dataset to 
+encompass a wider variety of crops and diseases, integrating 
+multi-spectral imaging for enhanced feature richness beyond 
+RGB.
+
