@@ -1,11 +1,11 @@
-import fitz
+import pymupdf
 import time
 
 
 def extract_text_from_pdf(pdf_path):
     start_time = time.perf_counter()
 
-    doc = fitz.open(pdf_path)
+    doc = pymupdf.open(pdf_path)
 
     text = ""
 
@@ -25,8 +25,11 @@ if __name__ == "__main__":
 
     text, parsing_time = extract_text_from_pdf(pdf_path)
 
-    print("\n===== PDF EXTRACTION RESULT =====")
-    print(text[:3000])
+    with open("module1/extracted_text.txt", "w", encoding="utf-8") as file:
+        file.write(text)
+
+    print("\n===== PDF EXTRACTION SUCCESS =====")
+    print("Extracted text saved to module1/extracted_text.txt")
 
     print("\n===== BENCHMARK =====")
     print(f"PDF parsing time: {parsing_time:.4f} seconds")
