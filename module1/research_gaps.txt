@@ -1,0 +1,8 @@
+1. The existing study uses a relatively small dataset of only 1530 images, which may limit the generalization of the model to diverse real-world agricultural conditions.
+
+2. The current approach primarily relies on RGB images. The use of multispectral or other richer imaging techniques could provide additional disease-related information.
+
+3. The model may face difficulty distinguishing healthy leaves from leaves showing early-stage disease symptoms because of their visual similarity.
+
+4. Further validation is required on diverse real-world field images containing variations in lighting, background, crop conditions, and image quality.
+
