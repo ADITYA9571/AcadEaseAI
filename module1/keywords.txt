@@ -1,0 +1,5 @@
+Computer Vision
+Crop Disease Detection
+Lightweight CNN
+Agriculture AI
+EfficientNet
