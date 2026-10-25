@@ -1,32 +1,43 @@
-import json
 import ollama
 import time
 from pathlib import Path
 
-# Input and output files
-input_path = Path("module1/output/paper_analysis.json")
-output_path = Path("module 4/future_work_output.txt")
+# Resolve paths relative to the project structure
+MODULE_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = MODULE_DIR.parent
+
+input_path = PROJECT_DIR / "module1" / "limitations.txt"
+output_path = MODULE_DIR / "future_work_output.txt"
 
 def generate_future_work():
-    if not input_path.exists():
-        print(f"Error: Input file not found: {input_path}")
-        return
-    # Read research paper analysis from Module 1
-    with open(input_path, "r", encoding="utf-8") as file:
-        paper_data = json.load(file)
-    # Prepare prompt
-    prompt = f"""
+    # Check whether Module 1 has generated its limitations file
+    if not input_path.is_file():
+        raise FileNotFoundError(
+            f"Input file not found: {input_path}. "
+            "Please run Module 1 first."
+        )
 
-Based on this research paper analysis, generate exactly 3
-future research suggestions.
+    # Read only the limitations extracted by Module 1
+    limitations = input_path.read_text(encoding="utf-8").strip()
+    if not limitations:
+        raise ValueError(
+            "The limitations file is empty. "
+            "Please check Module 1's output."
+        )
+
+    # Prepare the prompt using only the limitations
+    prompt = f"""
+Based only on the following research paper limitations,
+generate exactly 3 future research suggestions.
 For each suggestion, provide:
 1. Title
 2. Proposed research (2 sentences)
 3. Expected benefit (1 sentence)
-Be specific. Avoid repetition.
-Research analysis:
-{json.dumps(paper_data, indent=2)}
+
+Be specific and avoid repetition.
 Write the suggestions in clear, simple language.
+Research paper limitations:
+{limitations}
 """
     print("\nGenerating future research directions...\n")
 
@@ -34,27 +45,39 @@ Write the suggestions in clear, simple language.
     response = ollama.chat(
         model="Gemma3:4b",
         messages=[{"role": "user", "content": prompt}],
-        options={"num_predict": 500, "temperature": 0.3},
+        options={
+            "num_predict": 500,
+            "temperature": 0.3,
+        },
     )
-    generation_time = time.perf_counter() - start_time
-    result = response["message"]["content"]
 
-    # Display results
+    generation_time = time.perf_counter() - start_time
+    result = response["message"]["content"].strip()
+
+    # Save the generated suggestions
+    output_path.write_text(
+        "FUTURE WORK SUGGESTIONS\n"
+        + "=" * 50
+        + "\n\n"
+        + "INPUT: Module 1 limitations\n\n"
+        + result
+        + f"\n\nGeneration time: {generation_time:.2f} seconds\n",
+        encoding="utf-8",
+    )
+
+    # Preserve standalone terminal output
     print("=" * 50)
     print("FUTURE WORK SUGGESTIONS")
     print("=" * 50)
     print(result)
     print(f"\nGeneration time: {generation_time:.2f} seconds")
-
-    # Save results
-    with open(output_path, "w", encoding="utf-8") as file:
-        file.write("FUTURE WORK GENERATOR\n")
-        file.write("=" * 50 + "\n\n")
-        file.write("INPUT: Module 1 paper analysis\n\n")
-        file.write(result)
-        file.write(f"\n\nGeneration time: {generation_time:.2f} seconds\n")
-
     print(f"\nResults saved to: {output_path}")
+
+    # Return data for future use by FastAPI
+    return {
+        "future_work": result,
+        "generation_time": generation_time,
+    }
 
 if __name__ == "__main__":
     generate_future_work()

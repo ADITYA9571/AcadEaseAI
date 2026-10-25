@@ -1,7 +1,8 @@
 import os
 import re
+from pathlib import Path
 
-BASE_DIR = "module1"
+BASE_DIR = Path(__file__).resolve().parent
 
 # Generic patterns for identifying possible research gaps
 GAP_PATTERNS = {
@@ -86,12 +87,8 @@ def split_sentences(text):
     ]
 
 def extract_research_gaps():
-    limitations = read_file(
-        os.path.join(BASE_DIR, "limitations.txt")
-    )
-    sections = read_file(
-        os.path.join(BASE_DIR, "sections.txt")
-    )
+    limitations = read_file(BASE_DIR / "limitations.txt")
+    sections = read_file(BASE_DIR / "sections.txt")
     if not limitations and not sections:
         print("No research text found in the input files.")
         return []
@@ -142,9 +139,7 @@ if __name__ == "__main__":
         print(f"   Source: {item['source']}")
         print(f"   Evidence: {item['evidence']}")
         print(f"   Gap: {item['gap']}")
-    output_path = os.path.join(
-        BASE_DIR, "research_gaps.txt"
-    )
+    output_path = BASE_DIR / "research_gaps.txt"
     with open(output_path, "w", encoding="utf-8") as file:
         for i, item in enumerate(research_gaps, start=1):
             file.write(f"{i}. {item['category']}\n")

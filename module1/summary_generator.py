@@ -1,3 +1,6 @@
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent
+
 def read_file(path):
     try:
         with open(path, "r", encoding="utf-8") as file:
@@ -7,11 +10,12 @@ def read_file(path):
 
 def create_summary():
     title = read_file("module1/title.txt")
-    authors = read_file("module1/authors.txt")
-    year = read_file("module1/year.txt")
-    abstract = read_file("module1/abstract.txt")
-    keywords = read_file("module1/keywords.txt")
-    gaps = read_file("module1/research_gaps.txt")
+    title = read_file(BASE_DIR / "title.txt")
+    authors = read_file(BASE_DIR / "authors.txt")
+    year = read_file(BASE_DIR / "year.txt")
+    abstract = read_file(BASE_DIR / "abstract.txt")
+    keywords = read_file(BASE_DIR / "keywords.txt")
+    gaps = read_file(BASE_DIR / "research_gaps.txt")
     summary = f"""
 ===== RESEARCH PAPER SUMMARY =====
 
@@ -39,7 +43,7 @@ if __name__ == "__main__":
     summary = create_summary()
     print(summary)
     with open(
-        "module1/summary.txt",
+        BASE_DIR / "summary.txt",
         "w",
         encoding="utf-8"
     ) as file:

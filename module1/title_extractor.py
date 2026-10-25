@@ -11,7 +11,7 @@ def extract_title(text):
             break
         if line.startswith("Abstract"):
             break
-        if line.startswith("Abstract"):
+        if line.lower().startswith("Abstract"):
             break
         title_lines.append(line)
     return " ".join(title_lines)
