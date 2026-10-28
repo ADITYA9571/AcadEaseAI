@@ -1,6 +1,6 @@
-# AcadEase AI — Desktop Application
+# AcadEaseAI — Desktop Application
 
-The Flutter desktop interface for **AcadEase AI**, an AI-powered research assistant designed to help users analyze academic papers, humanize text, and explore potential future research directions.
+The Flutter desktop interface for **AcadEaseAI**, an AI-powered research assistant designed to help users analyze academic papers, humanize text, and explore potential future research directions.
 
 This application provides a Windows desktop interface and communicates with a locally running FastAPI backend to process user inputs and display results.
 

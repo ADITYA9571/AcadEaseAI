@@ -38,3 +38,18 @@ target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")
 
 # Run the Flutter tool portions of the build. This must not be removed.
 add_dependencies(${BINARY_NAME} flutter_assemble)
+
+# Bundle the packaged FastAPI backend beside the Flutter executable.
+set(BACKEND_SOURCE_DIR "${CMAKE_SOURCE_DIR}/../../dist/AcadEaseBackend")
+
+if(NOT EXISTS "${BACKEND_SOURCE_DIR}/AcadEaseBackend.exe")
+  message(FATAL_ERROR
+    "Packaged backend not found: ${BACKEND_SOURCE_DIR}/AcadEaseBackend.exe")
+endif()
+
+add_custom_command(TARGET ${BINARY_NAME} POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_directory
+    "${BACKEND_SOURCE_DIR}"
+    "$<TARGET_FILE_DIR:${BINARY_NAME}>/backend"
+  COMMENT "Copying packaged FastAPI backend"
+)

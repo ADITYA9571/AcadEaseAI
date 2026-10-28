@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_app/main.dart';
 
 void main() {
-  testWidgets('ResearchGap dashboard displays three modules',
+  testWidgets('AcadEaseAI dashboard displays three modules',
       (WidgetTester tester) async {
     await tester.pumpWidget(const ResearchGapApp());
 

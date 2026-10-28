@@ -125,8 +125,13 @@ class Discriminator:
                 "Sentence lengths are too uniform (robotic). "
                 "Mix very short sentences (3-6 words) with long descriptive ones."
             )
-        passed = len(found_slop) == 0 and variance >= TARGET_VARIANCE
-        return passed, feedback_points
+        metrics = {
+                    "slop_count": len(found_slop),
+                    "variance": round(variance, 2),
+                    "sentence_count": len(sentences),
+                }
+        passed = (len(found_slop) == 0) and (variance >= TARGET_VARIANCE)
+        return passed, metrics, feedback_points
 
 def generate_humanized_text(
     user_text: str,

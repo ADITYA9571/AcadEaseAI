@@ -151,3 +151,7 @@ application/windows_backup/
 # Keep these ignored only if generated at runtime.
 module1/authors.txt
 module1/module1_output.txt
+
+# Compiled flutter 
+build/
+installer_output/

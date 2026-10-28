@@ -12,7 +12,8 @@ from .limitation_extractor import extract_limitations
 from .research_gap_extractor import extract_research_gaps
 from .summary_generator import create_summary
 
-MODULE_DIR = Path(__file__).resolve().parent
+from app_paths import get_module_dir
+MODULE_DIR = get_module_dir("module1")
 
 def save_text(path, content):
     with open(path, "w", encoding="utf-8") as file:
@@ -25,7 +26,6 @@ def save_list(path, items):
 
 def main(pdf_path=None):
     total_start = time.perf_counter()
-    print("RESEARCHGAP AI - MODULE 1")
 
     # STEP 1: PDF PATH
     if pdf_path is None:
@@ -121,8 +121,8 @@ def main(pdf_path=None):
 
     # SAVE COMPLETE MODULE 1 OUTPUT
     output_report = f"""
-       RESEARCHGAP AI - MODULE 1
-          FINAL OUTPUT REPORT
+        Data Parser - MODULE 1
+            FINAL OUTPUT REPORT
 
 PDF FILE:
 {pdf_path}

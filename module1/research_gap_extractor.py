@@ -2,7 +2,8 @@ import os
 import re
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
+from app_paths import get_module_dir
+BASE_DIR = get_module_dir("module1")
 
 # Generic patterns for identifying possible research gaps
 GAP_PATTERNS = {

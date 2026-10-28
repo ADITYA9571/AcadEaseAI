@@ -9,8 +9,8 @@ from pydantic import BaseModel, Field
 from module2.humanizer_core import humanize_text
 
 app = FastAPI(
-    title="ResearchGap AI API",
-    description="Backend for the ResearchGap AI desktop application",
+    title="AcadEase AI API",
+    description="Backend for the AcadEase AI desktop application",
     version="1.0.0",
 )
 
@@ -24,7 +24,7 @@ class HumanizerRequest(BaseModel):
 @app.get("/")
 def home():
     return {
-        "message": "ResearchGap AI backend is running",
+        "message": "AcadEase AI backend is running",
         "status": "ok",
     }
 
@@ -32,7 +32,7 @@ def home():
 def health_check():
     return {
         "status": "healthy",
-        "application": "ResearchGap AI",
+        "application": "AcadEase AI",
     }
 
 @app.post("/api/parser")
@@ -128,3 +128,14 @@ def humanizer_endpoint(request: HumanizerRequest):
             status_code=500,
             detail=f"Humanization failed: {exc}",
         ) from exc
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(
+        app,
+        host="127.0.0.1",
+        port=8000,
+        log_level="info",
+    )

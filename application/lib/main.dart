@@ -15,7 +15,7 @@ class ResearchGapApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'AcadEase AI',
+      title: 'AcadEaseAI',
       theme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: const Color(0xFF080B14),
@@ -94,7 +94,7 @@ class _ResearchShellState extends State<ResearchShell> {
                       ),
                       child: const Center(
                         child: Text(
-                          'R',
+                          'AI',
                           style: TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
@@ -110,7 +110,7 @@ class _ResearchShellState extends State<ResearchShell> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Text(
-                            'ResearchGap',
+                            'AcadEaseAI',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(

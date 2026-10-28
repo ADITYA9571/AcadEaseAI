@@ -1,6 +1,7 @@
 from pathlib import Path
-BASE_DIR = Path(__file__).resolve().parent
+from app_paths import get_module_dir
 
+BASE_DIR = get_module_dir("module1")
 def read_file(path):
     try:
         with open(path, "r", encoding="utf-8") as file:

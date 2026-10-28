@@ -3,10 +3,10 @@ import time
 from pathlib import Path
 
 # Resolve paths relative to the project structure
-MODULE_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = MODULE_DIR.parent
+from app_paths import get_module_dir
 
-input_path = PROJECT_DIR / "module1" / "limitations.txt"
+MODULE_DIR = get_module_dir("module3")
+input_path = get_module_dir("module1") / "limitations.txt"
 output_path = MODULE_DIR / "future_work_output.txt"
 
 def generate_future_work():
