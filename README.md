@@ -1,8 +1,8 @@
-# AcadEase AI
+# AcadEaseAI
 
 **An AI-powered desktop application for research paper analysis, text humanization, and future research direction generation.**
 
-AcadEase AI is a desktop application designed to help students and researchers analyze academic papers and explore potential future research directions. It combines a Flutter-based desktop interface with Python processing modules, a FastAPI backend, and locally running large language models through Ollama.
+AcadEaseAI is a desktop application designed to help students and researchers analyze academic papers and explore potential future research directions. It combines a Flutter-based desktop interface with Python processing modules, a FastAPI backend, and locally running large language models through Ollama.
 
 ## Features
 
@@ -52,7 +52,7 @@ AcadEase AI is a desktop application designed to help students and researchers a
 ## Project Structure
 
 ```text
-AcadEase_AI/
+AcadEaseAI/
 ├── application/
 │   ├── lib/
 │   │   ├── pages/
@@ -345,4 +345,4 @@ Choose and add a suitable open-source license before distributing this project p
 
 **Aditya Mohan Jha**
 
-GitHub: https://github.com/ADITYA9571/Aditya-AI
+GitHub: https://github.com/ADITYA9571/AdityaAI

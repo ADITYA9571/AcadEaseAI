@@ -46,8 +46,8 @@ The backend and any required local AI services must be configured separately. Re
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/ADITYA9571/ResearchGap_AI.git
-cd ResearchGap_AI
+git clone https://github.com/ADITYA9571/AcadEaseAI.git
+cd AcadEaseAI
 ```
 
 ### 2. Navigate to the application directory
@@ -156,4 +156,4 @@ Available backend operations include paper parsing, text humanization, and futur
 
 ---
 
-**AcadEase AI — a desktop interface for smarter research workflows.**
+**AcadEaseAI — a desktop interface for smarter research workflows.**
